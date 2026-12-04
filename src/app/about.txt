@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="tr-tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <title>Cymurghs - Hakkımızda</title>
+    
+    <!-- Loading Bootstrap -->
+    <link href="../../css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Loading Template CSS -->
+    <link href="../../css/style.css" rel="stylesheet">
+    <link href="../../css/animate.css" rel="stylesheet">
+    <link href="../../css/style-magnific-popup.css" rel="stylesheet">
+
+    <!-- Awsome Fonts -->
+    <link rel="stylesheet" href="../../css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Dosis:500,600" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300i,400,400i,600,700" rel="stylesheet">
+
+    <!-- Font Favicon -->
+    <link rel="shortcut icon" href="../../images/cymurghs.png">
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYP6WKF2TB%22%3E"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        
+          gtag('config', 'G-ZYP6WKF2TB');
+        </script>
+        <!--begin header -->  
+</head>
+
+<body>
+
+    <!--begin header -->
+    <header className="header">
+    
+        <nav className="navbar navbar-expand-lg navbar-light bg-light">
+    
+            <a className="navbar-brand" href="/index.html"><img src="../../images//cymurghs.png"
+                    className="d-inline-block align-top logo" alt="" loading="lazy">Cymurghs</a>
+    
+            <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span className="navbar-toggler-icon"></span>
+            </button>
+    
+            <div className="collapse navbar-collapse" id="navbarNav">
+                <ul className="navbar-nav">
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block; color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                          text-align: center; float: inline-start;" href="/index.html"
+                            id="anasayfa">Anasayfa</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                           text-align: center; float: inline-start;" href="./first-tr.html"
+                            id="first">FIRST</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                           text-align: center; float: inline-start;" href="./about-tr.html"
+                            id="hakkimizda">Hakkımızda</a>
+                    </li>
+    
+                    
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                            text-align: center; float: inline-start;" href="./frc-docs-tr.html"
+                            id="frc_kaynaklari">FRC
+                            Kaynakları</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                             text-align: center; float: inline-start;" href="./docs-tr.html"
+                            id="takim_dokumanlari">Takım
+                            Dokümanları</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                             text-align: center; float: inline-start;" href="./sponsors-tr.html"
+                            id="sponsorlarimiz">Sponsorlarımız</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                             text-align: center; float: inline-start;" href="./gallery-tr.html"
+                            id="galeri">Galeri</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                             text-align: center; float: inline-start;" href="./press-tr.html"
+                            id="basinda_biz">Basında
+                            Biz</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                            text-align: center; float: inline-start;" href="./projects-main-tr.html"
+                            id="basinda_biz">Projelerimiz</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                            text-align: center; float: inline-start;" href="./contact-tr.html">İletişim</a>
+                    </li>
+    
+                    <li className="nav-item">
+                        <a className="nav-link" style="display:block;  color: #292929; font-family: 'Dosis', sans-serif; font-size: 16px; text-decoration: none; 
+                                            text-align: center; float: inline-start;" href="./apply-tr.html">Aramıza
+                            Katıl</a>
+                    </li>
+    
+    
+                </ul>
+                <ul className="navbar-nav ml-auto">
+                    <li className="discover-link">
+                        <a className="external discover-btn" href="../english/main.html">English</a>
+                    </li>
+                </ul>
+            </div>
+    
+        </nav>
+    
+    </header>
+    <!--end header -->
+
+    
+	<!--begin section-grey -->
+    <section className="section-grey section-bottom-border">
+        
+        <!--begin container-->
+        <div className="container">
+
+            <!--begin row-->
+            <div className="row">
+            
+                <!--begin col-md-6-->
+                <div className="col-md-6 padding-top-10">
+
+
+                    <h1 className=" margin-top-20">Hakkımızda</h1>
+
+                	<h3 className="margin-top-20">Vizyon</h3>
+
+                	<p>Cymurghs’ün vizyonu, Türkiye’nin her şehrinden üyeler kazanarak düzenli aralıklarla projeler düzenleyen ve STEM eğitim modelinin kullanılmadığı bölgelerdeki çocukların kolayca erişebilecekleri bir takım haline gelmektir.
+                    </p>
+
+                    <h3>Misyon</h3>
+
+                    <p>Cymurghs’ün misyonu, üyelerini bulundurduğu illerde çok çeşitli komünitelere erişerek STEM ve <em>FIRST</em> değerlerini yaymak, üyelerine kendine özel yeteneklerini kullanabilecekleri, ve bu süreçte robot yapım sürecine aşina olarak mühendislik değerleri kazanabilecekleri bir platform oluşturmaktır.
+                    </p>
+                    
+                </div>
+                <!--end col-md-6-->
+            
+                <!--begin col-md-6-->
+                <div className="col-md-6">
+
+                    <img src="../../images/vision.jpg" className="hero-image width-100 box-shadow btn-white-border" alt="pic">
+
+                </div>
+                <!--end col-sm-6-->
+                
+            </div>
+            <!--end row-->
+    
+        </div>
+        <!--end container-->
+    
+    </section>
+    <!--end section-grey-->
+
+
+
+    <section className="section-grey section-bottom-border">
+        
+        <!--begin container-->
+        <div className="container ">
+
+            <!--begin row-->
+            <div className="row">
+            
+                <!--begin col-md-6-->
+                <div className="col-md-6">
+
+                    <img src="../../images/actions.jpg" className="hero-image width-100 box-shadow btn-white-border" alt="pic">
+
+                </div>
+                <!--end col-sm-6-->
+
+                <!--begin col-md-6-->
+                <div className="col-md-6 padding-top-17">
+
+                	<h3>Peki ya biz kimiz?</h3>
+
+                	<p>Türkiye'nin 16 farklı şehrinden gelen öğrenciler olarak yıl boyunca internet tabanlı sistemler üzerinden ülkemizdeki STEM erişilebilirliğindeki eşitsizliği gidermek adına çalışmalar yürüten Türkiye’nin ilk öğrenci tabanlı FRC takımıyız. 
+                    </p>
+
+                    
+                    <h3>Ne Yapıyoruz?</h3>
+
+                    <p>Geldiğimiz farklı coğrafyalardaki üyelerimiz sayesinde birçok farklı şehirde robotik eğitimleri, STEM - <em>FIRST</em> - teknoloji ve hayallere giden yolu somutlaştırmak üzerine konferanslar, çeşitli FLL takımlarına mentorluklar, toplumumuzda eksik gördüğümüz sosyal faaliyetleri arttırmak adına projeler organize ediyoruz.
+                    Ve tabii ki, robot yapıyoruz! Sırt çantalarımızda miller, yanımızdan ayırmadığımız onluk anahtarlar ve alyan setlerimiz sadece sezon boyunca değil, tüm yıl boyunca bizimle!
+                    </p>
+                    <p>Dikkat: Yediğin portakalı kumpasla ölçmeyi unutma!</p>
+                    
+                </div>
+                <!--end col-md-6-->
+                
+            </div>
+            <!--end row-->
+    
+        </div>
+        <!--end container-->
+    
+    </section>
+    <!--end section-grey-->
+
+
+
+    	<!--begin section-white -->
+        <section className="section-white section-bottom-border">
+        
+            <!--begin container-->
+            <div className="container">
+    
+                <!--begin row-->
+                <div className="row">
+                
+                    <!--begin col-md-6-->
+                    <div className="col-md-6 margin-top-60">
+    
+                        <h3 className="margin-bottom-30 ">3 Sezonda 9 Ödül</h3>
+                            
+                        <h5>Chairman's Ödülü</h5>
+                        <p>Chairman's ödülü, <em>FIRST</em>'ün en prestijli ödülüdür. STEM değerlerini geniş komünitelere yayan ve ayrım yapmadan herkesin mühendislik ile tanışmasını sağlayan takımlara verilir. Ödül sahipleri projeleri ve davranışları ile diğer takımlara örnek oluşturur. Chairman's ödülünü alan takımlar, ülkelerini <em>FIRST</em> Dünya Şampiyonası'nda temsil etme hakkı kazanırlar.
+                        </p>
+                        <h5>Mühendislikte Mükemmellik Ödülü</h5>
+                        <p>Mühendislik sürecini profesyonel bir yaklaşımla oluşturan takımlara verilir. Robotun tasarım sürecindeki planlamalar, kullanılan yöntemler, mühendislik becerileri ölçülür. Uluslararasında değerlendirilen 2021 sezonu robotumuz Baby Simurg ile, Türkiye'den bu ödüle layık görülen tek takım olduk.
+                        </p>
+                        <h5>Kontrol Sisteminde İnovasyon Ödülü</h5>
+                        <p>Elektronik, mekanik ya da yazılımsal açıdan özgün ve yenilikçi bir kontrol sistemi veya parçalar tasarlayan takımlara verilir. Ayrıca ödülün verilmesinde, hazırlanan yazılımın oyunun rekabetine uygun olması, benzeri bulunmaması ve pratik olması da önemli faktörlerdir. Cymurghs, PID kontrol tekniklerini oyunun kurallarına uygun olarak robotuna başarıyla uygulayarak katıldığı ilk yarışma olan Turkish Off-Season 2018’de bu ödülü almaya hak kazanmıştır.
+                        </p>
+                        <h5>Rookie All Star Ödülü</h5>
+                        <p>Yarışmaya katılan rookieler arasındaki en çok etki alanına ulaşan ve yarışmanın her alanında örnek bir performans sergileyen takımlara verilir. Cymurghs ve Cymurghs’ün başlatıp sonrasında asiste ettiği FRC takımı Tuku 8246 ile joint team olarak katıldıkları Ankara Off-Season’da yaptıkları projeler ve geleceğe yönelik planlarındaki detaylar ile bu ödülü almaya hak kazanmıştır.
+                        </p>
+                        <h5>Dean’s List Ödülü</h5>
+                        <p>Yarışmaya katılan tüm öğrenciler arasındaki <em>FIRST</em> değerlerini benimseyerek uygulayan ve takım için yaptığı fedakarlıkları ile öne çıkan öğrencilere verilir. İstanbul Regional 2019 yılında bu ödülü almaya hak kazanan öğrencimiz, Amerika’da gerçekleşen Houston Dünya Şampiyonası’nda <em>FIRST</em>’ün kurucusu Dean Kamen ile tanışmak üzere çağrılmıştır. 2021 INFINITE RECHARGE at Home sezonunda ise takım kaptanımız bu ödülü takıma bir kez daha kazandırarak başarıyı taçlandırdı ve Amerika'ya gitme hakkı kazandı.
+                        </p>
+                        <h5>Jüri Özel Ödülü</h5>
+                        <p> yarışmada belirlenen ödül kriterlerinin dışında kendi alanlarında uzmanlaştıkları özellikleri ve dikkat çekici başarıları sayesinde jürilerin ilgisini çeken takıma verilir. Cymurghs, İstanbul Regional 2019, Ankara Off-Season 2019 ve İstanbul Regional 2020 yarışmalarında gösterdiği farklı coğrafyalardan öğrencileri bir araya getirip bunun koordinesini yönetebilmesi ve takım içi samimi tavırları ile jürilerin ilgisini çekerek bu ödülü almaya hak kazanmıştır.
+                        </p>
+    
+    
+                    </div>
+                    <!--end col-sm-6-->
+                
+                    <!--begin col-md-6-->
+                    <div className="col-md-6">
+    
+                        <img src="../../images/awards1.png" className="hero-image width-100 box-shadow btn-white-border" alt="pic">
+
+                        <img src="../../images/awards2.png" className="hero-image width-100 box-shadow btn-white-border" alt="pic">
+
+                       
+                    </div>
+                    <!--end col-sm-6-->
+                    
+                </div>
+                <!--end row-->
+        
+            </div>
+            <!--end container-->
+        
+        </section>
+        <!--end section-white-->
+    
+
+
+	<!--begin section-grey -->
+    <section className="section-grey section-bottom-border">
+        
+        <!--begin container-->
+        <div className="container">
+
+            <!--begin row-->
+            <div className="row">
+            
+                <!--begin col-md-12-->
+                <div className="col-md-12">
+
+                    <h3>Takım Değerlerimiz</h3>
+
+                    <h6>Cymurghs olarak ulaştığımız insanlara ve takım üyelerimize neler öğretmeyi hedefliyoruz?</h6>
+                    
+                    <ul className="benefits">
+                        <li> <h5>✔ Engineering Skills</h5>
+                            <p>Mühendislik; var olanı keşfetmek değil, yeni bir şey üretmektir. Bu anlamda, matematik ve fizik değerlerini robot yapım süreci ile birleştirerek, üyelerimizin eğitim süreçlerini birebir haftalık görev kartları ile takip ediyoruz.</p></li>
+                        
+                        <li><h5>✔ Research</h5>
+                            <p>Spesifik bir konu üzerine araştırma yapabilme, günümüz iş dünyasında en çok aranan yeteneklerden biridir. Takımımızda, araştırma yapma süreci yönetimini ve rapor yazma becerilerini mentorlarımızın research yapmaya yönlendiren özenle hazırlanmış research taskları ile öğretiyoruz.</p></li>
+                        
+                        <li><h5>✔ Peer to Peer Experience Transmission</h5>
+                            <p>En iyi öğretmen, arkadaşlarımızdır. Kendini sürekli yenileyen ve dinamik bir yapıya sahip olan takımımızda, geçmiş üyelerimiz ve üniversite öğrencilerinden oluşan aktif mentorlarımız ile yaş aralığını küçük tutarak samimi ve kalıcı bir eğitim ortamı yaratıyoruz.</p></li>
+                        
+                        <li><h5>✔ Learning While Working</h5>
+                            <p>Lise çağındaki öğrenciler olarak genel olarak üniversiteye geçmeden iş deneyimi kazanma fırsatı yakalayamıyoruz. Cymurghs olarak üyelerimize erken yaşta birçok meslek dalını tanıtma ve o alanda çalışma fırsatı oluşturarak doğru meslek seçimi yapmalarını asiste etmiş oluyoruz.</p></li>
+                        
+                        <li><h5>✔ Career Mentoring</h5>
+                            <p>“İleride ne olacağım?”, “Hangi konuda yetenekliyim?” gibi soruların cevabını vermekte zorlanan birçok öğrenci bulunuyor. Pazarlama, yönetim, yazılım ve mühendislik gibi birçok alanda deneyimli mentorlarımız ile, hayallere giden yolun nasıl çizilip somutlaştırılacağı ve bu yolda nasıl ilerleneceği konusunda üyelerimizi cesaretlendiriyoruz.
+                            </p></li>
+
+                        <li><h5>✔ Cultural Exchange </h5>
+                            <p>Sabahları boyoz fotoğrafıyla uyanıp, öğle yemeğinde Adana kebabı görmek nasıl olur? Birçok farklı coğrafyadan kişileri bir araya getiren takımımız, bu kültürleri de tek platformda toplamamızı sağlıyor. Aynı ortamda ülkemizin çok farklı geleneklerini görerek, üyelerimizin genel kültürlerini altırmalarına uygun bir paylaşım alanı yaratmış oluyoruz.
+                            </p></li>
+
+                        <li><h5>✔ Teamwork & Fun!</h5>
+                            <p>FIRST’ün de dediği gibi, eğlenmeyi unutmayın! Birbirimizi yılda sadece yarışmalarda görebilen takım üyelerimiz, sadece online araçları kullanarak koordine olma ve birlikte çalışma konusunda oldukça deneyim sahibidir. Çalışırken birlikte gülüp stres olunca dans etmek burada anormal bir özellik değil!
+                            </p></li>
+                    </ul>
+                    
+                </div>
+                <!--end col-md-12-->
+                
+            </div>
+            <!--end row-->
+    
+        </div>
+        <!--end container-->
+    
+    </section>
+    <!--end section-grey-->  
+    
+    
+    <!--begin footer -->
+    <div className="footer">
+            
+        <!--begin container -->
+        <div className="container">
+        
+            <!--begin row -->
+            <div className="row">
+            
+                <!--begin col-md-12 -->
+                    <div className="col-md-12 text-center">
+                   
+                    <p>Cymurghs 7466 - <a href="contact-tr.html" >İletişime Geçin</a></p>
+                         
+                        <div className="media-box">
+
+                            <ul>
+                                <li id="instagram"><a  target="_blank" href="https://www.instagram.com/cymurghs/?hl=en"></a></li>
+                                <li id="twitter"><a  target="_blank" href="https://twitter.com/cymurghs"></a></li>
+                                <li id="youtube"><a  target="_blank" href="https://www.youtube.com/channel/UCSktvl3F2j85QU-7_LKIjvw"></a></li>
+                                <li id="github"><a  target="_blank" href="https://github.com/Team7466"></a></li>
+                                <li id="linkedin"><a  target="_blank" href="https://www.linkedin.com/company/cymurghs/?originalSubdomain=tr"></a></li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+                                   
+            </div>
+            <!--end row -->
+            
+        </div>
+        <!--end container -->
+                
+    </div>
+    <!--end footer -->
+
+<!-- Load JS here for greater good =============================-->
+<script src="../../js/jquery-3.3.1.min.js"></script>
+<script src="../../js/bootstrap.min.js"></script>
+<script src="../../js/jquery.scrollTo-min.js"></script>
+<script src="../../js/jquery.magnific-popup.min.js"></script>
+<script src="../../js/jquery.nav.js"></script>
+<script src="../../js/wow.js"></script>
+<script src="../../js/plugins.js"></script>
+<script src="../../js/custom.js"></script>
+
+<script>  
+    window.onbeforeunload = function () {
+        window.scrollTo(0, 0);
+    }; 
+</script>
+
+</body>
+</html>

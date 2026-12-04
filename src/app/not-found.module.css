@@ -1,0 +1,106 @@
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(253, 122, 28, 0.09), transparent 34%),
+    #030303;
+  color: #f7f7f5;
+}
+
+.main {
+  position: relative;
+  display: grid;
+  min-height: min(760px, 100svh);
+  place-items: center;
+  overflow: hidden;
+  padding: 9rem 1.25rem 5rem;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1.2rem;
+  color: #fd7a1c;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+}
+
+.copy h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: clamp(3.3rem, 8vw, 7rem);
+  font-weight: 300;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.description {
+  margin: 1.4rem 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "Figtree", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid rgba(253, 122, 28, 0.48);
+  color: #fff;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.action:hover {
+  border-color: #fd7a1c;
+  background: rgba(253, 122, 28, 0.12);
+}
+
+.action span {
+  color: #fd7a1c;
+}
+
+.orbit {
+  position: absolute;
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 50%;
+}
+
+.orbit::before,
+.orbit::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(253, 122, 28, 0.08);
+  border-radius: 50%;
+  content: "";
+}
+
+.orbit::after {
+  inset: 24%;
+  border-color: rgba(255, 255, 255, 0.035);
+}
+
+.orbit span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(253, 122, 28, 0.055);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(10rem, 36vw, 30rem);
+  font-weight: 300;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}

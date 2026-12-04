@@ -1,0 +1,452 @@
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+  background: #030303;
+  color: #f7f7f5;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(920px, 100svh);
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(9rem, 15vh, 12rem) clamp(1.25rem, 7vw, 7.5rem) 7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    radial-gradient(ellipse at 76% 44%, rgba(253, 122, 28, 0.1), transparent 32%),
+    radial-gradient(ellipse at 11% 86%, rgba(58, 77, 112, 0.12), transparent 34%),
+    #030303;
+}
+
+.heroGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.26;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%);
+  pointer-events: none;
+}
+
+.heroGlow {
+  position: absolute;
+  top: 16%;
+  right: 8%;
+  width: min(42vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(253, 122, 28, 0.11);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 64px rgba(253, 122, 28, 0.025),
+    0 0 0 130px rgba(253, 122, 28, 0.018),
+    inset 0 0 90px rgba(253, 122, 28, 0.04);
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(1240px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.38fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  margin: 0 auto;
+}
+
+.heroCopy {
+  max-width: 810px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #fd7a1c;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.67rem;
+  font-weight: 650;
+  letter-spacing: 0.28em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 1.2rem 0 1.8rem;
+  color: #f5f3ef;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: clamp(4.4rem, 10vw, 9.2rem);
+  font-weight: 280;
+  letter-spacing: -0.085em;
+  line-height: 0.83;
+  text-wrap: balance;
+}
+
+.heroTitle span {
+  color: #fd7a1c;
+}
+
+.heroDescription {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(245, 243, 239, 0.64);
+  font-family: "Figtree", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.heroLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2.3rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(253, 122, 28, 0.65);
+  color: #f5f3ef;
+  font-family: "Figtree", sans-serif;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 180ms ease, gap 180ms ease;
+}
+
+.heroLink:hover {
+  gap: 1rem;
+  color: #fd7a1c;
+}
+
+.signalCard {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 310px);
+  padding: 1.4rem 1.5rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012)),
+    rgba(7, 7, 7, 0.45);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(14px);
+}
+
+.signalTop {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.6rem;
+  letter-spacing: 0.19em;
+}
+
+.signalDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fd7a1c;
+  box-shadow: 0 0 16px rgba(253, 122, 28, 0.9);
+}
+
+.signalNumber {
+  margin: 2rem 0 0;
+  color: #fff;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(6rem, 10vw, 8rem);
+  font-weight: 300;
+  letter-spacing: -0.09em;
+  line-height: 0.85;
+}
+
+.signalLabel {
+  margin: 0.85rem 0 1.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Figtree", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.signalRule {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.signalRule span {
+  display: block;
+  width: 38%;
+  height: 1px;
+  background: #fd7a1c;
+}
+
+.signalNote {
+  margin: 0.85rem 0 0;
+  color: rgba(255, 255, 255, 0.36);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+}
+
+.heroFoot {
+  position: absolute;
+  right: clamp(1.25rem, 7vw, 7.5rem);
+  bottom: 2rem;
+  left: clamp(1.25rem, 7vw, 7.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.36);
+  font-size: 0.55rem;
+  letter-spacing: 0.19em;
+}
+
+.heroFoot span:nth-child(2) {
+  width: min(190px, 20vw);
+  height: 1px;
+  background: linear-gradient(90deg, #fd7a1c, rgba(255, 255, 255, 0.12));
+}
+
+.channels {
+  width: min(1240px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 9rem) 0 clamp(5rem, 9vw, 8rem);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.52fr);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  margin: 0.8rem 0 0;
+  color: #f5f3ef;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.sectionDescription {
+  max-width: 430px;
+  margin: 0 0 0.35rem;
+  color: rgba(245, 243, 239, 0.55);
+  font-family: "Figtree", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.channelCard {
+  position: relative;
+  display: flex;
+  min-height: 315px;
+  flex-direction: column;
+  padding: 1.45rem 1.35rem 1.3rem;
+  background: #070707;
+  color: inherit;
+  text-decoration: none;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.channelCard:hover {
+  z-index: 1;
+  transform: translateY(-4px);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(253, 122, 28, 0.1), transparent 55%),
+    #0b0b0b;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.channelCard:hover .cardTop > svg {
+  color: #fd7a1c;
+}
+
+.cardIndex {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+}
+
+.channelIcon {
+  margin-top: 2.4rem;
+  color: #fd7a1c;
+}
+
+.channelCategory {
+  margin: 1.2rem 0 0.45rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+}
+
+.channelName {
+  margin: 0;
+  color: #f5f3ef;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.channelDescription {
+  max-width: 250px;
+  margin: 0.55rem 0 1.6rem;
+  color: rgba(245, 243, 239, 0.56);
+  font-family: "Figtree", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.channelAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f3ef;
+  font-size: 0.73rem;
+}
+
+.channelAction span {
+  color: #fd7a1c;
+  font-size: 1rem;
+}
+
+.closing {
+  position: relative;
+  display: flex;
+  min-height: 170px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding: 2rem clamp(1.5rem, 4vw, 4rem);
+  overflow: hidden;
+  border: 1px solid rgba(253, 122, 28, 0.3);
+  background:
+    linear-gradient(100deg, rgba(253, 122, 28, 0.1), transparent 55%),
+    #070707;
+}
+
+.closingLabel {
+  position: absolute;
+  top: 1.2rem;
+  left: clamp(1.5rem, 4vw, 4rem);
+  color: #fd7a1c;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+}
+
+.closing p {
+  position: relative;
+  z-index: 1;
+  max-width: 740px;
+  margin: 1rem 0 0;
+  color: #f5f3ef;
+  font-family: "Bricolage Grotesque", "Figtree", sans-serif;
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.closingMark {
+  color: rgba(253, 122, 28, 0.25);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(5rem, 11vw, 9rem);
+  font-weight: 300;
+  letter-spacing: -0.1em;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 2rem;
+  }
+
+  .channelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    padding-top: 10rem;
+    padding-bottom: 7rem;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(4rem, 17vw, 6.5rem);
+  }
+
+  .signalCard {
+    justify-self: start;
+    width: min(100%, 300px);
+  }
+
+  .sectionHeader {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .channelGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .channelCard {
+    min-height: 285px;
+  }
+
+  .closing {
+    min-height: 200px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .closingMark {
+    position: absolute;
+    top: 2.2rem;
+    right: 1.4rem;
+  }
+
+  .heroFoot {
+    gap: 0.7rem;
+    font-size: 0.48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroLink,
+  .channelCard {
+    transition: none;
+  }
+
+  .channelCard:hover {
+    transform: none;
+  }
+}

@@ -1,65 +1,195 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import LightRays from "./LightRays";
+import Loader from "./loader";
+import MenuBar from "./MenuBar";
+import Footer from "./components/Footer";
+import Hero from "./components/Hero";
+import HeroParallax from "./components/HeroParallax";
+import LogoLoop from "./components/logoloop";
+import ScrollIndicator from "./components/ScrollIndicator";
+import SideLabel from "./components/SideLabel";
+import { StarfieldBackground } from "./components/star";
+import TeamSection from "./components/TeamSection";
+import VideoSection from "./components/VideoSection";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "FRC Robot Takımı Cymurghs 7466 | Türkiye",
+  description:
+    "FRC robot takımı 7466 Cymurghs'ü keşfedin: robotlarımız, FIRST yarışmalarımız ve Türkiye genelindeki STEM projelerimiz.",
+  alternates: {
+    canonical: "/",
+    languages: { tr: "/", en: "/en", zh: "/zh", "x-default": "/" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Cymurghs",
+    title: "FRC Robot Takımı Cymurghs 7466 | Türkiye",
+    description:
+      "Robotik ve STEM'i herkes için erişilebilir kılan Türkiye'nin bağımsız FRC takımı.",
+    url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "FRC Robot Takımı Cymurghs 7466" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FRC Robot Takımı Cymurghs 7466 | Türkiye",
+    description:
+      "FRC robot takımı Cymurghs 7466; robotik, FIRST yarışmaları ve STEM eğitimi.",
+    images: ["/twitter-image"],
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Team Cymurghs",
+      alternateName: ["Cymurghs", "FRC Team 7466", "Cymurghs 7466"],
+      url: SITE_URL,
+      logo: `${SITE_URL}/cymurghs.png`,
+      description:
+        "FRC robot takımı Cymurghs 7466; robotik ve STEM projeleri geliştiren bağımsız bir takım.",
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "FIRST Robotics Competition team number",
+        value: "7466",
+      },
+      knowsAbout: ["FIRST Robotics Competition", "Robotics", "STEM education"],
+      sameAs: [
+        "https://www.instagram.com/cymurghs/",
+        "https://www.youtube.com/channel/UCSktvl3F2j85QU-7_LKIjvw",
+        "https://www.linkedin.com/company/cymurghs/",
+        "https://github.com/Team7466",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Cymurghs",
+      inLanguage: ["tr", "en", "zh"],
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
+const GitHubSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#FFFFFF' }}>
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+  </svg>
+);
+
+const ReactSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#61DAFB' }}>
+    <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.83 1.695-3.305 3.827-4.18 5.627-.126.255-.239.498-.34.727-.579 1.373-.94 2.508-1.046 3.25-.058.4-.058.7-.01.912.12.52.45.768 1.12.768.35 0 .75-.1 1.19-.31 1.03-.5 2.18-1.43 3.38-2.68 1.14-1.18 2.14-2.45 2.95-3.72.3-.48.58-.95.82-1.38.5-.9.95-1.62 1.32-2.09.58-.73 1.18-1.22 1.68-1.5.4-.22.75-.33 1-.33.24 0 .42.05.52.15.1.1.15.25.15.45 0 .2-.05.45-.15.75-.1.3-.25.65-.45 1.05-.4.8-.95 1.75-1.6 2.85-.65 1.1-1.4 2.3-2.25 3.6a2.236 2.236 0 0 0 2.235 2.236c.3 0 .58-.04.84-.12.52-.15 1.08-.45 1.65-.9 1.14-.9 2.28-2.15 3.35-3.6 1.07-1.45 1.98-2.95 2.68-4.38.7-1.43 1.18-2.73 1.38-3.78.2-1.05.15-1.85-.15-2.35-.2-.4-.55-.6-1.05-.6zm-9.9 10.69c0-1.9 1.54-3.45 3.45-3.45 1.9 0 3.45 1.54 3.45 3.45 0 1.9-1.54 3.45-3.45 3.45-1.9 0-3.45-1.54-3.45-3.45zm-2.73 4.48c-1.35 0-3.1-.96-4.88-2.63-1.83-1.7-3.3-3.83-4.18-5.63-.13-.25-.24-.5-.34-.73-.58-1.37-.94-2.5-1.05-3.25-.06-.4-.06-.7-.01-.91.12-.52.45-.77 1.12-.77.35 0 .75.1 1.2.31 1.02.5 2.17 1.43 3.37 2.68 1.14 1.18 2.14 2.45 2.95 3.72.3.48.58.95.82 1.38.5.9.95 1.62 1.32 2.09.58.73 1.18 1.22 1.68 1.5.4.22.75.33 1 .33.24 0 .42-.05.52-.15.1-.1.15-.25.15-.45 0-.2-.05-.45-.15-.75-.1-.3-.25-.65-.45-1.05-.4-.8-.95-1.75-1.6-2.85-.65-1.1-1.4-2.3-2.25-3.6a2.236 2.236 0 0 1-2.24-2.24c0-.3.04-.58.12-.84.15-.52.45-1.08.9-1.65.9-1.14 2.15-2.28 3.6-3.35 1.45-1.07 2.95-1.98 4.38-2.68 1.43-.7 2.73-1.18 3.78-1.38 1.05-.2 1.85-.15 2.35.15.4.2.6.55.6 1.05 0 .5-.2 1-.6 1.5-.4.5-.95 1.05-1.65 1.68-.7.63-1.5 1.35-2.4 2.15-.9.8-1.85 1.65-2.75 2.5-.9.85-1.7 1.65-2.35 2.35-.65.7-1.15 1.3-1.45 1.75-.3.45-.45.8-.45 1.05 0 .25.05.42.15.52.1.1.25.15.45.15z"></path>
+  </svg>
+);
+
+const NextSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#FFFFFF' }}>
+    <path d="M11.5725 0c-.1763 0-.3126.0014-.358.0037-.0498.0025-.0956.0063-.1426.0113-.421.0479-.7132.2003-.9556.3901-.2795.2195-.4485.4963-.5194.8383-.0238.1138-.0317.2302-.0317.3636v11.377l-6.304-10.835C2.6214 1.4103 1.7633.9442.9415.9442c-.4907 0-.8635.2765-1.0635.7203-.1592.3548-.1592.78 0 1.1349L5.827 15.8985l.0005-.0003.003.0052v.0014l-.0035-.0065 5.988 10.292c.1592.3548.1592.78 0 1.1348-.2.4438-.5728.7203-1.0635.7203-.4908 0-.8636-.2765-1.0636-.7203l-6.304-10.835V22.784c0 .1334.0079.2498.0317.3636.0709.342.2399.6188.5194.8383.2424.1898.5346.3422.9556.3901.047.005.0928.0088.1426.0113.0454.0023.1817.0037.358.0037.1763 0 .3126-.0014.358-.0037.0498-.0025.0956-.0063.1426-.0113.421-.0479.7132-.2003.9556-.3901.2795-.2195.4485-.4963.5194-.8383.0238-.1138.0317-.2302.0317-.3636V1.216c0-.1334-.0079-.2498-.0317-.3636-.0709-.342-.2399-.6188-.5194-.8383C12.5432-.1851 12.251-.3375 11.83-.3854c-.047-.005-.0928-.0088-.1426-.0113C11.6429-.3991 11.5066-.4005 11.3303-.4005H11.5725zm1.429 2.6818 8.5725 14.748-8.5725 14.748v-2.36l6.428-11.03-6.428-11.03V2.6818zm8.5725 0v2.36l-6.428 11.03 6.428 11.03v2.36L13.358 17.43 22.5725 2.6818z"></path>
+  </svg>
+);
+
+const TypeScriptSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#3178C6' }}>
+    <path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 7.305 7.305 0 0 0-1.008-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.657.125-1.183.373-1.576.248-.393.58-.7.993-.92a4.92 4.92 0 0 1 1.343-.493 6.52 6.52 0 0 1 1.65-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path>
+  </svg>
+);
+
+const TailwindSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#38B2AC' }}>
+    <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6zm-5 8c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 15.15 9.47 14 7 14z"></path>
+  </svg>
+);
+
+const NodeSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#339933' }}>
+    <path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-1.983-0.605L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.570,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.265-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.824-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"></path>
+  </svg>
+);
+
+const DockerSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#2496ED' }}>
+    <path d="M13.983 11.152h2.119a.175.175 0 0 0 .175-.175V9.108a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V9.108a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V9.108a.175.175 0 0 0-.175-.175H7.767a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm9.324-3.108h2.119a.175.175 0 0 0 .175-.175V5.108a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V5.108a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V5.108a.175.175 0 0 0-.175-.175H7.767a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zM4.67 8.933h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175H4.67a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm15.462 0h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175H13.816a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm-3.108 0h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175H10.708a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zM4.67 12.041h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175H4.67a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm3.108 0h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175H7.778a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm3.108 0h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm3.108 0h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm3.108 0h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm3.108 0h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175h-2.119a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zM1.525 8.933h2.119a.175.175 0 0 0 .175-.175V6.889a.175.175 0 0 0-.175-.175H1.525a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175zm.644 3.108h2.119a.175.175 0 0 0 .175-.175v-1.869a.175.175 0 0 0-.175-.175H2.169a.175.175 0 0 0-.175.175v1.869c0 .097.078.175.175.175z"></path>
+  </svg>
+);
+
+const PythonSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#3776AB' }}>
+    <path d="M14.5 2.5a4.5 4.5 0 0 0-4.5 4.5v1.5H4a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h1a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h6a4.5 4.5 0 0 0 4.5-4.5v-1.5H20a1.5 1.5 0 0 0 1.5-1.5v-3a1.5 1.5 0 0 0-1.5-1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 0 1.5-1.5V7a4.5 4.5 0 0 0-4.5-4.5zm-9 4.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zm12 9a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0z"></path>
+  </svg>
+);
+
+const VercelSVG = () => (
+  <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style={{ color: '#FFFFFF' }}>
+    <path d="M24 22.525H0l12-21.05 12 21.05z"></path>
+  </svg>
+);
+
+const logos = [
+  { node: <GitHubSVG />, title: "GitHub", href: "https://github.com" },
+  { node: <ReactSVG />, title: "React", href: "https://react.dev" },
+  { node: <NextSVG />, title: "Next.js", href: "https://nextjs.org" },
+  { node: <TypeScriptSVG />, title: "TypeScript", href: "https://www.typescriptlang.org" },
+  { node: <TailwindSVG />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+  { node: <NodeSVG />, title: "Node.js", href: "https://nodejs.org" },
+  { node: <DockerSVG />, title: "Docker", href: "https://www.docker.com" },
+  { node: <PythonSVG />, title: "Python", href: "https://www.python.org" },
+  { node: <VercelSVG />, title: "Vercel", href: "https://vercel.com" },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div style={{ width: '100%', minHeight: '100vh', position: 'relative', backgroundColor: '#000000' }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <Loader />
+
+        <MenuBar />
+        <HeroParallax>
+          <StarfieldBackground
+            className="hero-starfield"
+            count={400}
+            speed={0.5}
+            starColor="#ffffff"
+            twinkle
+          />
+     
+
+          <Hero />
+          <SideLabel />
+          <ScrollIndicator />
+
+          <div style={{
+            position: 'absolute',
+            bottom: '0.5rem',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '100%',
+            maxWidth: '1600px',
+            padding: '0 2rem',
+            zIndex: 10
+          }}>
+          
+          </div>
+        </HeroParallax>
+
+        <TeamSection />
+
+        <VideoSection />
+
+
+
+
+        <Footer />
+      </div>
   );
 }
